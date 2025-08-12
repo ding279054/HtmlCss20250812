@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>友善素食選擇</title>
+<style>
+    /* ===== 全域變數 ===== */
+    :root {
+        --brand: #FF7F50;         /* 主色系：珊瑚橘 */
+        --ink: #333;              /* 主文字顏色 */
+        --muted: #666;            /* 次要文字顏色 */
+        --bg-light: #fff8f5;      /* 淺背景色 */
+        --line: #f0d1c5;          /* 邊框色 */
+        --radius: 12px;           /* 圓角值 */
+        --maxw: 1200px;           /* 最大內容寬度 */
+    }
+
+    /* ===== 基本樣式重置 ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: "Noto Sans TC", sans-serif;
+        background: #fff;
+        color: var(--ink);
+        line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; border-radius: var(--radius); }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1, h2, h3 { color: var(--brand); }
+
+    /* ===== 頁首與導覽列 ===== */
+    header {
+        background: var(--brand);
+        color: #fff;
+        padding: 1rem;
+    }
+    nav[aria-label="主選單"] ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    nav[aria-label="主選單"] a {
+        color: #fff;
+        font-weight: bold;
+        padding: 0.5rem;
+        border-radius: var(--radius);
+    }
+    nav[aria-label="主選單"] a:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ===== Hero 區塊 ===== */
+    .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        align-items: center;
+        max-width: var(--maxw);
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+    .hero-text h1 {
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+    }
+    .hero-text p {
+        font-size: 1.1rem;
+        color: var(--muted);
+    }
+
+    /* ===== 說明區塊 ===== */
+    section {
+        max-width: var(--maxw);
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+    .intro {
+        background: var(--bg-light);
+        border: 1px solid var(--line);
+        padding: 1rem;
+        border-radius: var(--radius);
+    }
+    .intro ul {
+        padding-left: 1.2rem;
+        margin-top: 0.5rem;
+    }
+    .intro li { margin-bottom: 0.3rem; }
+
+    /* ===== 素食餐點卡片區 ===== */
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-top: 1rem;
+    }
+    .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+    .card img {
+        aspect-ratio: 4/3;
+        object-fit: cover;
+    }
+    .card-body {
+        padding: 1rem;
+        flex: 1;
+    }
+    .card-body h3 {
+        margin-bottom: 0.5rem;
+    }
+    .desc {
+        font-size: 0.9rem;
+        color: var(--muted);
+    }
+    .label {
+        display: inline-block;
+        background: var(--brand);
+        color: #fff;
+        padding: 0.2rem 0.5rem;
+        font-size: 0.8rem;
+        border-radius: 4px;
+        margin-top: 0.5rem;
+    }
+
+    /* ===== 聯絡資訊 ===== */
+    .contact {
+        background: var(--bg-light);
+        border: 1px solid var(--line);
+        padding: 1rem;
+        border-radius: var(--radius);
+    }
+    address { font-style: normal; }
+
+    /* ===== 頁尾 ===== */
+    footer {
+        background: var(--brand);
+        color: #fff;
+        text-align: center;
+        padding: 1rem;
+        margin-top: 2rem;
+    }
+
+    /* ===== 響應式設計 ===== */
+    @media (max-width: 768px) {
+        .hero, .grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    /* 固定位置泡泡樣式 */
+    .bubble {
+        position: fixed;           /* 固定位置 */
+        bottom: 20px;              /* 距離底部 20px */
+        right: 20px;               /* 距離右邊 20px */
+        width: 100px;
+        height: 100px;
+        background: #FF7F50;       /* 珊瑚橘色 */
+        border-radius: 50%;        /* 圓形 */
+        display: flex;             /* 置中圖示 */
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        transition: transform 0.2s, background 0.3s;
+        text-decoration: none;     /* 移除連結底線 */
+    }
+    .bubble:hover {
+        background: #ff906a;
+        transform: scale(1.05);
+    }
+    .bubble-icon {
+        font-size: 48px;           /* 圖示大小 */
+        color: white;
+        line-height: 1;
+    }
+</style>
+</head>
+<body>
+<header role="banner">
+    <nav aria-label="主選單">
+        <ul>
+            <li><a href="#about">關於素食</a></li>
+            <li><a href="#menu">素食餐點</a></li>
+            <li><a href="#contact">聯絡我們</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- Hero 區塊 -->
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero-text">
+        <h1 id="hero-title">友善素食選擇</h1>
+        <p>我們提供健康、美味且環境友善的素食餐點，讓每位顧客都能享受無負擔的美食時光。</p>
+    </div>
+    <img src="https://picsum.photos/600/400?random=30" alt="新鮮蔬食拼盤">
+</section>
+
+<!-- 關於素食 -->
+<section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">關於我們的素食理念</h2>
+    <div class="intro">
+        <p>我們的素食菜單兼顧營養均衡與美味，選用當季有機蔬菜與天然香料，為您呈現最純粹的好滋味。</p>
+        <ul>
+            <li>使用當地小農種植的有機蔬菜</li>
+            <li>不添加人工色素與防腐劑</li>
+            <li>提供全素與蛋奶素多種選擇</li>
+        </ul>
+    </div>
+</section>
+
+<!-- 素食餐點列表 -->
+<section id="menu" aria-labelledby="menu-title">
+    <h2 id="menu-title">精選素食餐點</h2>
+    <div class="grid" role="list" aria-label="素食餐點清單">
+        <article class="card" role="listitem" aria-labelledby="m1-title">
+            <img src="https://picsum.photos/400/300?random=31" alt="地中海烤蔬菜沙拉">
+            <div class="card-body">
+                <h3 id="m1-title">地中海烤蔬菜沙拉</h3>
+                <p class="desc">以橄欖油與香料烤製多彩蔬菜，清爽開胃。</p>
+                <span class="label">全素</span>
+            </div>
+        </article>
+        <article class="card" role="listitem" aria-labelledby="m2-title">
+            <img src="https://picsum.photos/400/300?random=32" alt="香菇奶油義大利麵">
+            <div class="card-body">
+                <h3 id="m2-title">香菇奶油義大利麵</h3>
+                <p class="desc">濃郁奶香搭配香菇與菠菜，口感溫潤。</p>
+                <span class="label">蛋奶素</span>
+            </div>
+        </article>
+        <article class="card" role="listitem" aria-labelledby="m3-title">
+            <img src="https://picsum.photos/400/300?random=33" alt="泰式椰汁咖哩蔬菜">
+            <div class="card-body">
+                <h3 id="m3-title">泰式椰汁咖哩蔬菜</h3>
+                <p class="desc">香濃椰汁搭配辛香咖哩與鮮蔬，異國風味。</p>
+                <span class="label">全素</span>
+            </div>
+        </article>
+    </div>
+</section>
+
+<!-- 聯絡資訊 -->
+<section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">聯絡我們</h2>
+    <div class="contact">
+        <address>
+            <p>📍 台北市健康路 77 號</p>
+            <p>📞 02-5566-7788</p>
+            <p>✉️ veggie@friendlyfood.example</p>
+        </address>
+        <p>營業時間：每日 10:00 - 21:00</p>
+    </div>
+</section>
+
+<footer role="contentinfo">
+    <p>&copy; 2025 友善素食選擇. 版權所有。</p>
+</footer>
+<!-- 右下角固定泡泡 -->
+<a href="index2.html" class="bubble" aria-label="回首頁">
+    <!-- 使用 Unicode 房子符號 🏠 -->
+    <span class="bubble-icon">🏠</span>
+</a>
+</body>
+</html>

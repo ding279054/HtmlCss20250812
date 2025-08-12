@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>珊瑚橘餐廳｜餐廳介紹</title>
+
+  <!--
+    純 HTML5 + CSS3（無 JavaScript）
+    響應式：PC-first（以桌機優先，窄螢幕以媒體查詢調整）
+    主色：#FF7F50（珊瑚橘）
+    重點：語意化標籤、ARIA、可及性考量（跳到主要內容、焦點樣式、對比）
+  -->
+
+  <style>
+    /* ========== 基礎設定與設計代號 ========== */
+    :root{
+      --brand: #FF7F50;           /* 主要品牌色（珊瑚橘） */
+      --brand-ink: #872d16;       /* 品牌深色文字/線條 */
+      --ink: #222;                /* 主要文字色 */
+      --muted-ink: #555;          /* 次要文字色 */
+      --bg: #fff;                 /* 主背景色 */
+      --subtle: #faf5f2;          /* 淺底（區塊背景） */
+      --line: #f3e0d9;            /* 邊框色 */
+      --maxw: 1200px;             /* 主要排版寬度上限 */
+      --radius: 16px;             /* 圓角 */
+      --gap: 24px;                /* 版面間距 */
+    }
+
+    /* Reset（保留表單、媒體元素預設可及性） */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg);
+      text-rendering: optimizeLegibility;
+    }
+    img, picture { max-width: 100%; display: block; }
+    a { color: var(--brand-ink); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    /* 鍵盤可見焦點 */
+    :focus-visible {
+      outline: 3px solid var(--brand);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* 螢幕閱讀器專用的隱藏文字（仍可被讀出） */
+    .sr-only{
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0);
+      white-space: nowrap; border: 0;
+    }
+
+    /* 跳至主要內容連結（鍵盤使用者可快速略過導覽） */
+    .skip-link{
+      position: absolute;
+      left: 0.5rem; top: -100%;
+      background: #000; color: #fff;
+      padding: 0.5rem 0.75rem; border-radius: 8px;
+      transition: top 0.2s;
+      z-index: 1000;
+    }
+    .skip-link:focus{ top: 0.5rem; }
+
+    /* ========== 版頭（Header / Hero） ========== */
+    header[role="banner"]{
+      background:
+        radial-gradient(1200px 400px at 50% -200px, #ffd1bf 10%, transparent 60%) no-repeat,
+        var(--subtle);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar{
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 16px clamp(16px, 3vw, 32px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--brand-ink);
+    }
+    .brand-badge{
+      inline-size: 42px; block-size: 42px;
+      border-radius: 50%;
+      background: var(--brand);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px var(--brand);
+    }
+    nav[aria-label="主選單"] ul{
+      list-style: none; margin: 0; padding: 0;
+      display: flex; gap: 20px; flex-wrap: wrap;
+    }
+    nav[aria-label="主選單"] a{
+      font-weight: 700; color: var(--ink);
+      padding: 8px 10px; border-radius: 8px;
+    }
+    nav[aria-label="主選單"] a[aria-current="page"],
+    nav[aria-label="主選單"] a:hover{
+      background: var(--brand); color: #fff; text-decoration: none;
+    }
+
+    .hero{
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 48px clamp(16px, 3vw, 32px) 56px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;  /* PC-first：兩欄 */
+      gap: 32px;
+      align-items: center;
+    }
+    .hero h1{
+      font-size: clamp(28px, 3.3vw, 48px);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      color: var(--brand-ink);
+    }
+    .hero p{
+      margin: 0;
+      color: var(--muted-ink);
+      font-size: clamp(16px, 1.3vw, 18px);
+    }
+    .hero-card{
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.06);
+    }
+    .meta-list{
+      display: grid; gap: 10px;
+    }
+    .meta-item{
+      display: grid; grid-template-columns: 110px 1fr; gap: 12px;
+      padding: 10px;
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      background: #fffaf7;
+    }
+    .meta-key{ color: var(--muted-ink); }
+    .meta-val{ font-weight: 700; color: var(--ink); }
+
+    /* ========== 主內容區（Sections） ========== */
+    main{
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 48px clamp(16px, 3vw, 32px);
+      display: grid;
+      gap: 56px;
+    }
+
+    /* 關於我們 */
+    section#about{
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;   /* PC 兩欄：文字 + 圖片 */
+      gap: 28px;
+      align-items: start;
+    }
+    .about-card{
+      background: linear-gradient(180deg, #fff 0%, #fff9f6 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .about-card h2{
+      margin: 0 0 8px; color: var(--brand-ink);
+      font-size: clamp(22px, 2.6vw, 32px);
+    }
+    .about-highlights{
+      display: grid; gap: 10px; margin-block: 16px 0;
+    }
+    .about-highlights li{
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    figure.about-figure{
+      margin: 0;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: clip;
+    }
+    figure.about-figure figcaption{
+      padding: 10px 14px; font-size: 14px; color: var(--muted-ink);
+      border-top: 1px solid var(--line);
+      background: #fff;
+    }
+
+    /* 精選菜單（卡片格狀） */
+    section#menu .grid{
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* PC 三欄 */
+      gap: 22px;
+      margin-top: 16px;
+    }
+    article.menu-card{
+      background: #fff; border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: clip;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    .menu-media{ aspect-ratio: 4 / 3; background: #fff3ec; }
+    .menu-body{ padding: 16px 18px; }
+    .menu-body h3{
+      margin: 0 0 6px; color: var(--brand-ink);
+      font-size: clamp(18px, 1.6vw, 22px);
+    }
+    .menu-body p{ margin: 0; color: var(--muted-ink); }
+    .menu-meta{
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 18px;
+      border-top: 1px solid var(--line);
+      background: #fffaf7;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .tag{
+      display: inline-block;
+      padding: 4px 8px; border-radius: 999px;
+      background: var(--brand); color: #fff;
+      font-size: 12px; letter-spacing: .02em;
+    }
+
+    /* 訂位／聯絡（使用語意化 address 與表單） */
+    section#contact{
+      display: grid;
+      grid-template-columns: 1fr 1fr; /* PC 雙欄：資訊 + 表單 */
+      gap: 28px;
+      align-items: start;
+    }
+    .contact-card, .form-card{
+      background: #fff; border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    address{
+      font-style: normal;
+      display: grid; gap: 8px;
+    }
+    .hours{
+      margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 12px;
+      display: grid; gap: 6px;
+    }
+    form{
+      display: grid; gap: 12px;
+    }
+    label{ font-weight: 700; color: var(--ink); }
+    .field{
+      display: grid; gap: 8px;
+    }
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    textarea,
+    select{
+      padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--line); background: #fff;
+      color: var(--ink); font-size: 16px;
+    }
+    textarea{ min-height: 120px; resize: vertical; }
+    .note{ font-size: 13px; color: var(--muted-ink); }
+    .btn{
+      appearance: none; border: none; cursor: pointer;
+      padding: 12px 16px; border-radius: 999px;
+      background: var(--brand); color: #fff; font-weight: 800;
+      letter-spacing: .02em; text-align: center;
+    }
+    .btn:disabled{ opacity: .6; cursor: not-allowed; }
+
+    /* ========== 版尾（Footer） ========== */
+    footer[role="contentinfo"]{
+      margin-top: 40px;
+      border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, #fff6f1, #ffe7de);
+    }
+    .foot{
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 22px clamp(16px, 3vw, 32px);
+      display: grid; gap: 8px;
+      color: var(--brand-ink);
+    }
+
+    /* ========== 響應式調整（Mobile-first 例外：此處為 PC-first 所以使用 max-width） ========== */
+    @media (max-width: 1024px){
+      .hero{ grid-template-columns: 1fr; }
+      section#about{ grid-template-columns: 1fr; }
+      section#contact{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px){
+      nav[aria-label="主選單"] ul{ gap: 10px; }
+      section#menu .grid{ grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 540px){
+      section#menu .grid{ grid-template-columns: 1fr; }
+      .meta-item{ grid-template-columns: 1fr; }
+    }
+
+    /* 偏好減少動畫使用者（雖然此頁面無動畫，但保留模式） */
+    @media (prefers-reduced-motion: reduce){
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 提供鍵盤使用者快速略過導覽 -->
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <!-- ===== 版頭：品牌 + 主選單 ===== -->
+  <header role="banner">
+    <div class="topbar">
+      <a href="#" class="brand" aria-label="回到首頁">
+        <span class="brand-badge" aria-hidden="true"></span>
+        <span>珊瑚橘餐廳 Coral Bistro</span>
+      </a>
+
+      <!-- nav 本身即為 landmark，補 aria-label 供讀屏辨識 -->
+      <nav aria-label="主選單" role="navigation">
+        <ul>
+          <li><a href="#about">關於我們</a></li>
+          <li><a href="#menu">精選菜單</a></li>
+          <li><a href="#contact" aria-current="page">訂位與聯絡</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Hero：網站核心主訴求與快速資訊 -->
+    <section class="hero" aria-labelledby="hero-title" aria-describedby="hero-desc">
+      <div>
+        <h1 id="hero-title">在城市心臟，嚐一口海風與陽光</h1>
+        <p id="hero-desc">以新鮮海產與在地時蔬入菜，從午后到夜晚，珊瑚橘與你一起把日常過成盛宴。</p>
+      </div>
+
+      <!-- 無 JS，因此以資訊卡呈現常用查詢（電話、位置、時段） -->
+      <aside class="hero-card" aria-label="快速資訊">
+        <div class="meta-list" role="list">
+          <div class="meta-item" role="listitem">
+            <div class="meta-key">電話</div>
+            <div class="meta-val" aria-label="電話號碼">02-1234-5678</div>
+          </div>
+          <div class="meta-item" role="listitem">
+            <div class="meta-key">地址</div>
+            <div class="meta-val">台北市大安區珊瑚橘路 77 號</div>
+          </div>
+          <div class="meta-item" role="listitem">
+            <div class="meta-key">營業時間</div>
+            <div class="meta-val">一–日 11:00–22:00（最後點餐 21:15）</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </header>
+
+  <!-- ===== 主內容 ===== -->
+  <main id="main" role="main">
+    <!-- 關於我們：語意化 section + figure/figcaption -->
+    <section id="about" aria-labelledby="about-title">
+      <article class="about-card" aria-describedby="about-desc">
+        <h2 id="about-title">關於我們</h2>
+        <p id="about-desc">
+          珊瑚橘餐廳以「當季、當地、當下」為理念，選用小農直送食材與永續海鮮，
+          將地中海風味與台灣味道巧妙結合，打造溫暖、清爽、飽含陽光氣息的料理。不只好吃，更要讓人安心。
+        </p>
+        <ul class="about-highlights" aria-label="餐廳特色">
+          <li>永續海鮮標章食材</li>
+          <li>每日手作甜點與新鮮義麵</li>
+          <li>友善素食與低醣選擇</li>
+        </ul>
+      </article>
+
+      <figure class="about-figure">
+        <!-- 以色塊示意，實際可替換為店景照片；保留替代文字 -->
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23FF7F50'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='32' fill='white'%3ECoral Bistro Interior%3C/text%3E%3C/svg%3E"
+             alt="珊瑚橘餐廳店內一隅，溫暖木質與珊瑚橘點綴。" />
+        <figcaption>店內空間採溫潤木質與珊瑚橘色系，營造明亮舒適的用餐氛圍。</figcaption>
+      </figure>
+    </section>
+
+    <!-- 精選菜單：使用 article 呈現可聚焦的獨立內容項 -->
+    <section id="menu" aria-labelledby="menu-title">
+      <h2 id="menu-title">精選菜單</h2>
+      <div class="grid" role="list" aria-label="招牌菜色清單">
+        <!-- 菜色卡片 1 -->
+        <article class="menu-card" role="listitem" aria-labelledby="m1-title" aria-describedby="m1-desc">
+          <div class="menu-media" aria-hidden="true">
+            <!-- 圖片佔位，可換真實菜照 -->
+          </div>
+          <div class="menu-body">
+            <h3 id="m1-title">海風蒜香白酒蛤蜊義麵</h3>
+            <p id="m1-desc">以小農蒜頭與白酒提香，蛤蜊鮮甜與麵體恰到好處地收汁。</p>
+          </div>
+          <div class="menu-meta">
+            <span class="tag" aria-label="招牌">招牌</span>
+            <span aria-label="價格">NT$ 320</span>
+          </div>
+        </article>
+
+        <!-- 菜色卡片 2 -->
+        <article class="menu-card" role="listitem" aria-labelledby="m2-title" aria-describedby="m2-desc">
+          <div class="menu-media" aria-hidden="true"></div>
+          <div class="menu-body">
+            <h3 id="m2-title">炙燒薄切翼板牛沙拉</h3>
+            <p id="m2-desc">低溫烹調後快速炙燒，搭配柑橘油醋與時蔬，清爽而有層次。</p>
+          </div>
+          <div class="menu-meta">
+            <span class="tag">低醣</span>
+            <span>NT$ 380</span>
+          </div>
+        </article>
+
+        <!-- 菜色卡片 3 -->
+        <article class="menu-card" role="listitem" aria-labelledby="m3-title" aria-describedby="m3-desc">
+          <div class="menu-media" aria-hidden="true"></div>
+          <div class="menu-body">
+            <h3 id="m3-title">手作檸香橄欖油巴斯克</h3>
+            <p id="m3-desc">橄欖油取代奶油，清新檸香與焦香表面帶來迷人對比。</p>
+          </div>
+          <div class="menu-meta">
+            <span class="tag">甜點</span>
+            <span>NT$ 160</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 訂位與聯絡：使用 address 語意，表單含 ARIA 描述 -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="contact-card" role="region" aria-labelledby="contact-title">
+        <h2 id="contact-title">訂位與聯絡</h2>
+        <address aria-label="餐廳地址與聯絡方式">
+          <div><strong>地址：</strong>106 台北市大安區珊瑚橘路 77 號</div>
+          <div><strong>電話：</strong><a href="tel:+886212345678" aria-label="撥打電話 02-1234-5678">02-1234-5678</a></div>
+          <div><strong>信箱：</strong><a href="mailto:hello@coralbistro.example">hello@coralbistro.example</a></div>
+        </address>
+
+        <div class="hours" aria-label="營業時間">
+          <div><strong>一–日：</strong>11:00–22:00</div>
+          <div><strong>最後點餐：</strong>21:15</div>
+        </div>
+      </div>
+
+      <!-- 表單無 JS：以基本可及性為主 -->
+      <form class="form-card" aria-labelledby="form-title" action="#" method="post">
+        <h3 id="form-title">線上訂位（無需登入）</h3>
+
+        <div class="field">
+          <label for="name">姓名 <span class="sr-only">（必填）</span></label>
+          <input id="name" name="name" type="text" required aria-required="true" autocomplete="name" />
+          <p class="note" id="name-help">請輸入訂位人真實姓名。</p>
+        </div>
+
+        <div class="field">
+          <label for="tel">聯絡電話 <span class="sr-only">（必填）</span></label>
+          <input id="tel" name="tel" type="tel" required aria-required="true" inputmode="tel" autocomplete="tel" />
+        </div>
+
+        <div class="field">
+          <label for="email">電子信箱</label>
+          <input id="email" name="email" type="email" autocomplete="email" />
+        </div>
+
+        <div class="field">
+          <label for="people">用餐人數</label>
+          <select id="people" name="people" aria-describedby="people-help">
+            <option>2 位</option>
+            <option>3 位</option>
+            <option>4 位</option>
+            <option>5 位</option>
+            <option>6 位以上</option>
+          </select>
+          <p class="note" id="people-help">6 位以上將以現場座位安排為主。</p>
+        </div>
+
+        <div class="field">
+          <label for="message">備註（過敏、素食等）</label>
+          <textarea id="message" name="message" placeholder="請提供過敏資訊或其他需求"></textarea>
+        </div>
+
+        <!-- 無 JS 的送出按鈕 -->
+        <button type="submit" class="btn" aria-label="送出訂位表單">送出訂位</button>
+        <p class="note">送出後我們將以電話或 Email 與您確認。</p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===== 版尾 ===== -->
+  <footer role="contentinfo" aria-label="頁尾資訊">
+    <div class="foot">
+      <small>&copy; 2025 珊瑚橘餐廳 Coral Bistro. 版權所有。</small>
+      <small>採用永續海鮮與在地小農，與您一起守護餐桌與海洋。</small>
+    </div>
+  </footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ChatGPT 可
